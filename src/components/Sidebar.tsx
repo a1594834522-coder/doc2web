@@ -1,14 +1,16 @@
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { 
-  LayoutDashboard, 
-  Monitor, 
-  Video, 
-  Settings, 
-  Zap,
+  Database,
+  Cpu, 
+  Network, 
+  BarChart3, 
+  Monitor,
+  Settings,
   Activity,
-  Wrench,
-  AlertTriangle
+  AlertTriangle,
+  Server,
+  HardDrive
 } from "lucide-react";
 
 interface SidebarProps {
@@ -20,39 +22,39 @@ interface SidebarProps {
 const modules = [
   {
     id: "dashboard",
-    name: "综合监控",
-    icon: LayoutDashboard,
-    description: "整体态势"
+    name: "系统架构与技术设计",
+    icon: Database,
+    description: "架构设计与技术选型"
   },
   {
-    id: "display-control",
-    name: "大屏显示",
+    id: "data-fusion",
+    name: "实施与设备调试",
+    icon: Cpu,
+    description: "实施方案与设备调试"
+  },
+  {
+    id: "video-surveillance",
+    name: "网络架构部署与调试",
+    icon: Network,
+    description: "网络拓扑与连接调试"
+  },
+  {
+    id: "financial-crime",
+    name: "系统优化与性能测试",
+    icon: BarChart3,
+    description: "性能优化与稳定性测试"
+  },
+  {
+    id: "investigation",
+    name: "培训与技术支持",
     icon: Monitor,
-    description: "显示控制"
-  },
-  {
-    id: "video-conference",
-    name: "视频会议",
-    icon: Video,
-    description: "会议系统"
-  },
-  {
-    id: "device-control",
-    name: "设备管控",
-    icon: Settings,
-    description: "智能控制"
-  },
-  {
-    id: "power-environment",
-    name: "供电环境",
-    icon: Zap,
-    description: "保障系统"
+    description: "培训计划与技术支持"
   },
   {
     id: "system-ops",
-    name: "系统运维",
-    icon: Activity,
-    description: "运维管理"
+    name: "后期维护与持续改进",
+    icon: Settings,
+    description: "维护管理与功能扩展"
   }
 ];
 
@@ -60,11 +62,11 @@ export const Sidebar = ({ activeModule, onModuleChange, isOpen }: SidebarProps) 
   return (
     <aside 
       className={cn(
-        "bg-card border-r border-border transition-all duration-300 shadow-card",
+        "bg-card border-r border-border transition-all duration-300 shadow-card relative flex flex-col",
         isOpen ? "w-64" : "w-16"
       )}
     >
-      <div className="p-4 space-y-2">
+      <div className="p-4 space-y-2 flex-1">
         {modules.map((module) => {
           const Icon = module.icon;
           const isActive = activeModule === module.id;
@@ -97,14 +99,14 @@ export const Sidebar = ({ activeModule, onModuleChange, isOpen }: SidebarProps) 
       </div>
 
       {isOpen && (
-        <div className="absolute bottom-4 left-4 right-4">
+        <div className="p-4">
           <div className="bg-gradient-data rounded-lg p-3 border border-primary/20">
             <div className="flex items-center space-x-2 mb-2">
               <AlertTriangle className="h-4 w-4 text-warning" />
               <span className="text-sm font-medium">系统状态</span>
             </div>
-            <p className="text-xs text-muted-foreground">
-              检测到2个设备告警
+            <p className="text-xs text-muted-foreground break-words">
+              能源企业通信系统与网络设备集成平台运行正常，设备节点稳定
             </p>
             <div className="mt-2 flex space-x-1">
               <div className="w-2 h-2 bg-alert-critical rounded-full animate-pulse"></div>

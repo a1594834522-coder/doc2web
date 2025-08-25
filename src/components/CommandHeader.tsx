@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Menu, Shield, Bell, AlertTriangle, TrendingUp, Users } from "lucide-react";
+import { Menu, Network, Bell, TrendingUp, Users, Activity } from "lucide-react";
 
 interface CommandHeaderProps {
   onToggleSidebar: () => void;
@@ -22,10 +22,10 @@ export const CommandHeader = ({ onToggleSidebar, sidebarOpen }: CommandHeaderPro
           </Button>
           
           <div className="flex items-center space-x-3">
-            <Shield className="h-8 w-8 text-primary animate-pulse-glow" />
+            <Network className="h-8 w-8 text-primary animate-pulse-glow" />
             <div>
-              <h1 className="text-xl font-bold text-foreground">台州市文化中心智能化管控平台</h1>
-              <p className="text-sm text-muted-foreground">Taizhou Cultural Center Intelligence Platform</p>
+              <h1 className="text-xl font-bold text-foreground">能源企业通信系统与网络设备集成平台</h1>
+              <p className="text-sm text-muted-foreground">Energy Enterprise Communication & Network Device Integration Platform</p>
             </div>
           </div>
         </div>
@@ -39,13 +39,13 @@ export const CommandHeader = ({ onToggleSidebar, sidebarOpen }: CommandHeaderPro
             </div>
             
             <Badge variant="secondary" className="bg-data-high/20 text-data-high">
-              <TrendingUp className="w-3 h-3 mr-1" />
-              风险监控: 活跃
+              <Activity className="w-3 h-3 mr-1" />
+              通信集成系统: 正常
             </Badge>
             
             <Badge variant="secondary" className="bg-warning/20 text-warning">
               <Users className="w-3 h-3 mr-1" />
-              在线用户: 127
+              在线技术员: 35人
             </Badge>
           </div>
 
@@ -60,8 +60,8 @@ export const CommandHeader = ({ onToggleSidebar, sidebarOpen }: CommandHeaderPro
           </Button>
 
           <div className="text-right">
-            <p className="text-sm font-medium text-foreground">管理员 李建东</p>
-            <p className="text-xs text-muted-foreground">台州市文化中心</p>
+            <p className="text-sm font-medium text-foreground">系统管理员 张传杰</p>
+            <p className="text-xs text-muted-foreground">能源企业通信集成中心</p>
           </div>
         </div>
       </div>

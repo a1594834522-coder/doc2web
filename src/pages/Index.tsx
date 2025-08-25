@@ -16,16 +16,16 @@ const Index = () => {
     switch (activeModule) {
       case "dashboard":
         return <Dashboard />;
-      case "display-control":
-        return <FinancialCrime />; // 将重写为大屏显示系统
-      case "video-conference":
-        return <InvestigationHub />; // 将重写为视频会议系统
-      case "device-control":
-        return <VideoSurveillance />; // 将重写为设备管控系统
-      case "power-environment":
-        return <DataFusion />; // 将重写为供电环境系统
+      case "data-fusion":
+        return <DataFusion />; // 实施与设备调试
+      case "financial-crime":
+        return <FinancialCrime />; // 系统优化与性能测试
+      case "video-surveillance":
+        return <VideoSurveillance />; // 网络架构部署与调试
+      case "investigation":
+        return <InvestigationHub />; // 培训与技术支持
       case "system-ops":
-        return <SystemOps />; // 系统运维管理
+        return <SystemOps />; // 后期维护与持续改进
       default:
         return <Dashboard />;
     }

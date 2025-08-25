@@ -2,298 +2,265 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Switch } from "@/components/ui/switch";
-import { Slider } from "@/components/ui/slider";
 import { 
-  Video,
-  VideoOff,
-  Mic,
-  MicOff,
-  PhoneCall,
-  PhoneOff,
   Users,
-  Settings,
-  Volume2,
-  VolumeX,
-  Share,
-  Circle,
-  Calendar,
+  CheckSquare,
+  MessageSquare,
+  AlertTriangle,
+  CheckCircle,
   Clock,
-  Camera,
-  Monitor
+  Activity,
+  Settings,
+  FileText,
+  TrendingUp,
+  TrendingDown,
+  Workflow,
+  RefreshCw,
+  Download,
+  Plus,
+  Eye,
+  Share2,
+  Calendar,
+  User,
+  GitBranch
 } from "lucide-react";
 
 export const InvestigationHub = () => {
-  const meetingRooms = [
-    { id: 1, name: "主会议室", status: "使用中", participants: 8, maxCapacity: 20, equipment: "4K摄像头", recording: true },
-    { id: 2, name: "多功能厅A", status: "空闲", participants: 0, maxCapacity: 50, equipment: "全景摄像", recording: false },
-    { id: 3, name: "小型会议室B", status: "使用中", participants: 5, maxCapacity: 10, equipment: "高清摄像", recording: false },
-    { id: 4, name: "远程会议室", status: "预约中", participants: 0, maxCapacity: 15, equipment: "双屏显示", recording: false }
+  const collaborationMetrics = [
+    { title: "活跃任务数", value: "47", change: "+12", trend: "up", color: "text-success" },
+    { title: "在线学员", value: "23", change: "+5", trend: "up", color: "text-primary" },
+    { title: "平均响应时间", value: "8.5分", change: "-2.3分", trend: "down", color: "text-data-high" },
+    { title: "任务完成率", value: "89.2%", change: "+4.1%", trend: "up", color: "text-warning" }
   ];
 
-  const ongoingMeetings = [
-    { id: 1, title: "月度工作总结会", host: "李建东", duration: "1小时23分", participants: 8, room: "主会议室" },
-    { id: 2, title: "项目进度讨论", host: "王晓明", duration: "45分钟", participants: 5, room: "小型会议室B" }
+  const activeTasks = [
+    { 
+      id: 1, 
+      title: "网络设备培训", 
+      type: "紧急任务", 
+      status: "进行中", 
+      priority: "高",
+      assignee: "张培训师",
+      collaborators: 5,
+      progress: 67,
+      deadline: "今日18:00",
+      createdTime: "2小时前"
+    },
+    { 
+      id: 2, 
+      title: "系统操作技能培训", 
+      type: "常规任务", 
+      status: "待分配", 
+      priority: "中",
+      assignee: "未分配",
+      collaborators: 0,
+      progress: 0,
+      deadline: "明日12:00",
+      createdTime: "30分钟前"
+    },
+    { 
+      id: 3, 
+      title: "网络安全防护培训", 
+      type: "专项任务", 
+      status: "已完成", 
+      priority: "高",
+      assignee: "李分析师",
+      collaborators: 8,
+      progress: 100,
+      deadline: "昨日16:00",
+      createdTime: "3天前"
+    }
   ];
 
-  const scheduledMeetings = [
-    { id: 1, title: "年度预算会议", time: "14:00-16:00", date: "今天", attendees: 12, room: "多功能厅A" },
-    { id: 2, title: "技术培训会", time: "09:00-11:00", date: "明天", attendees: 25, room: "多功能厅A" },
-    { id: 3, title: "部门协调会", time: "15:30-16:30", date: "明天", attendees: 8, room: "主会议室" }
+  const workflowTemplates = [
+    { id: 1, name: "基础技能培训流程", steps: 8, usage: 156, avgDuration: "2.5天", successRate: 92.3 },
+    { id: 2, name: "技术支持服务流程", steps: 12, usage: 89, avgDuration: "4.2天", successRate: 87.6 },
+    { id: 3, name: "反恐情报分析流程", steps: 15, usage: 34, avgDuration: "1.8天", successRate: 95.1 },
+    { id: 4, name: "网络安全事件流程", steps: 6, usage: 234, avgDuration: "1.2天", successRate: 89.4 }
   ];
 
-  const audioVideoSettings = [
-    { name: "主摄像头", status: "开启", quality: "4K", volume: 85 },
-    { name: "备用摄像头", status: "关闭", quality: "HD", volume: 0 },
-    { name: "主麦克风", status: "开启", quality: "高清", volume: 92 },
-    { name: "扩音器", status: "开启", quality: "立体声", volume: 78 }
+  const collaborationActivities = [
+    { id: 1, user: "张培训师", action: "提交了培训报告", task: "网络基础设施培训", time: "5分钟前", type: "提交" },
+    { id: 2, user: "李分析师", action: "添加了批注", task: "可疑人员行为分析", time: "12分钟前", type: "批注" },
+    { id: 3, user: "王技术员", action: "上传了证据材料", task: "网络诈骗团伙追踪", time: "25分钟前", type: "上传" },
+    { id: 4, user: "赵督办", action: "审核通过", task: "网络基础设施培训", time: "1小时前", type: "审核" }
   ];
+
+  const knowledgeBase = [
+    { id: 1, title: "刑侦技术手册", category: "技术文档", downloads: 234, lastUpdate: "1周前", size: "15.2MB" },
+    { id: 2, title: "案例分析合集", category: "案例库", downloads: 456, lastUpdate: "3天前", size: "28.7MB" },
+    { id: 3, title: "法律法规汇编", category: "法规文档", downloads: 789, lastUpdate: "2周前", size: "45.3MB" },
+    { id: 4, title: "技术支持使用指南", category: "操作手册", downloads: 123, lastUpdate: "5天前", size: "8.9MB" }
+  ];
+
+  const taskStatistics = [
+    { department: "刑侦大队", totalTasks: 156, completedTasks: 142, ongoingTasks: 14, overdueTasks: 3 },
+    { department: "经侦大队", totalTasks: 89, completedTasks: 78, ongoingTasks: 11, overdueTasks: 1 },
+    { department: "网安大队", totalTasks: 234, completedTasks: 210, ongoingTasks: 24, overdueTasks: 5 },
+    { department: "反恐大队", totalTasks: 67, completedTasks: 61, ongoingTasks: 6, overdueTasks: 0 }
+  ];
+
+  const meetingSchedule = [
+    { id: 1, title: "培训计划会议", participants: 8, startTime: "14:30", duration: "60分钟", status: "进行中" },
+    { id: 2, title: "技术交流研讨", participants: 12, startTime: "16:00", duration: "90分钟", status: "待开始" },
+    { id: 3, title: "工作总结汇报", participants: 25, startTime: "19:00", duration: "45分钟", status: "已安排" },
+    { id: 4, title: "紧急情况通报", participants: 15, startTime: "随时", duration: "30分钟", status: "待定" }
+  ];
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "进行中":
+      case "已完成":
+      case "已安排":
+        return "bg-success/20 text-success";
+      case "待分配":
+      case "待开始":
+      case "待定":
+        return "bg-warning/20 text-warning";
+      case "已逾期":
+        return "bg-alert-critical/20 text-alert-critical";
+      default:
+        return "bg-gray-500/20 text-gray-500";
+    }
+  };
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case "高":
+        return "bg-alert-critical/20 text-alert-critical";
+      case "中":
+        return "bg-warning/20 text-warning";
+      case "低":
+        return "bg-success/20 text-success";
+      default:
+        return "bg-gray-500/20 text-gray-500";
+    }
+  };
+
+  const getActionTypeColor = (type: string) => {
+    switch (type) {
+      case "提交":
+        return "bg-success/20 text-success";
+      case "批注":
+        return "bg-primary/20 text-primary";
+      case "上传":
+        return "bg-data-medium/20 text-data-medium";
+      case "审核":
+        return "bg-warning/20 text-warning";
+      default:
+        return "bg-gray-500/20 text-gray-500";
+    }
+  };
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold text-foreground flex items-center space-x-2">
-          <Video className="h-6 w-6 text-primary animate-pulse" />
-          <span>视频会议系统</span>
+          <Users className="h-6 w-6 text-primary animate-pulse" />
+          <span>培训与技术支持</span>
         </h2>
         <div className="flex items-center space-x-2">
-          <Badge variant="outline" className="bg-success/20 text-success border-success">
-            <Users className="w-3 h-3 mr-1" />
-            2个会议进行中
-          </Badge>
+          <Button size="sm" variant="outline">
+            <RefreshCw className="w-4 h-4 mr-1" />
+            刷新状态
+          </Button>
+          <Button size="sm" variant="outline">
+            <Download className="w-4 h-4 mr-1" />
+            导出报告
+          </Button>
           <Button size="sm" className="bg-primary hover:bg-primary/80">
-            <Calendar className="w-4 h-4 mr-1" />
-            新建会议
+            <Plus className="w-4 h-4 mr-1" />
+            新建任务
           </Button>
         </div>
       </div>
 
-      {/* Meeting Rooms Status */}
+      {/* Collaboration Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {meetingRooms.map((room) => (
-          <Card key={room.id} className="bg-card border-border shadow-card hover:shadow-glow transition-all duration-300">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center justify-between">
-                <span>{room.name}</span>
-                <Badge 
-                  variant="secondary" 
-                  className={
-                    room.status === "使用中" 
-                      ? "bg-alert-critical/20 text-alert-critical" 
-                      : room.status === "空闲"
-                      ? "bg-success/20 text-success"
-                      : "bg-warning/20 text-warning"
-                  }
-                >
-                  {room.status}
-                </Badge>
+        {collaborationMetrics.map((metric, index) => (
+          <Card key={index} className="bg-card border-border shadow-card hover:shadow-glow transition-all duration-300">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                {metric.title}
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-2 text-sm">
-                <div>
-                  <span className="text-muted-foreground">当前人数</span>
-                  <p className="font-medium">{room.participants}/{room.maxCapacity}</p>
+            <CardContent>
+              <div className="flex items-end justify-between">
+                <span className="text-3xl font-bold text-foreground">{metric.value}</span>
+                <div className={`flex items-center space-x-1 ${metric.color}`}>
+                  {metric.trend === "up" ? 
+                    <TrendingUp className="h-4 w-4" /> : 
+                    <TrendingDown className="h-4 w-4" />
+                  }
+                  <span className="text-sm font-medium">{metric.change}</span>
                 </div>
-                <div>
-                  <span className="text-muted-foreground">设备</span>
-                  <p className="font-medium">{room.equipment}</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">录制状态</span>
-                <div className="flex items-center space-x-2">
-                  <Switch checked={room.recording} disabled={room.status !== "使用中"} />
-                  {room.recording && <Circle className="w-4 h-4 text-alert-critical animate-pulse" />}
-                </div>
-              </div>
-              
-              <div className="flex space-x-2">
-                {room.status === "空闲" ? (
-                  <Button size="sm" className="flex-1">
-                    <PhoneCall className="w-3 h-3 mr-1" />
-                    开始会议
-                  </Button>
-                ) : room.status === "使用中" ? (
-                  <>
-                    <Button size="sm" variant="outline" className="flex-1">
-                      <Users className="w-3 h-3 mr-1" />
-                      加入
-                    </Button>
-                    <Button size="sm" variant="destructive">
-                      <PhoneOff className="w-3 h-3" />
-                    </Button>
-                  </>
-                ) : (
-                  <Button size="sm" variant="outline" className="flex-1" disabled>
-                    <Clock className="w-3 h-3 mr-1" />
-                    已预约
-                  </Button>
-                )}
               </div>
             </CardContent>
           </Card>
         ))}
       </div>
 
-      {/* Ongoing and Scheduled Meetings */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Ongoing Meetings */}
-        <Card className="bg-card border-border shadow-card">
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <Video className="h-5 w-5 text-primary" />
-              <span>进行中的会议</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {ongoingMeetings.map((meeting) => (
-              <div key={meeting.id} className="border border-border rounded-lg p-4 bg-gradient-data">
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="font-medium">{meeting.title}</h4>
-                  <Badge variant="outline" className="bg-success/20 text-success">
-                    <Clock className="w-3 h-3 mr-1" />
-                    {meeting.duration}
-                  </Badge>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <span className="text-muted-foreground">主持人</span>
-                    <p className="font-medium">{meeting.host}</p>
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground">参与人数</span>
-                    <p className="font-medium">{meeting.participants}人</p>
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground">会议室</span>
-                    <p className="font-medium">{meeting.room}</p>
-                  </div>
-                </div>
-                
-                <div className="flex space-x-2 mt-4">
-                  <Button size="sm" variant="outline" className="flex-1">
-                    <Users className="w-3 h-3 mr-1" />
-                    加入会议
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    <Share className="w-3 h-3" />
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    <Circle className="w-3 h-3" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-            
-            {ongoingMeetings.length === 0 && (
-              <div className="text-center py-8 text-muted-foreground">
-                暂无进行中的会议
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Scheduled Meetings */}
-        <Card className="bg-card border-border shadow-card">
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <Calendar className="h-5 w-5 text-primary" />
-              <span>预定会议</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {scheduledMeetings.map((meeting) => (
-              <div key={meeting.id} className="border border-border rounded-lg p-4 hover:bg-secondary/50 transition-colors">
-                <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-medium">{meeting.title}</h4>
-                  <Badge variant="secondary" className="bg-warning/20 text-warning">
-                    {meeting.date}
-                  </Badge>
-                </div>
-                
-                <div className="grid grid-cols-3 gap-2 text-sm text-muted-foreground">
-                  <div>
-                    <Clock className="w-3 h-3 inline mr-1" />
-                    {meeting.time}
-                  </div>
-                  <div>
-                    <Users className="w-3 h-3 inline mr-1" />
-                    {meeting.attendees}人
-                  </div>
-                  <div>
-                    <Monitor className="w-3 h-3 inline mr-1" />
-                    {meeting.room}
-                  </div>
-                </div>
-                
-                <div className="flex space-x-2 mt-3">
-                  <Button size="sm" variant="outline" className="flex-1">
-                    编辑
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    取消
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Audio/Video Equipment Control */}
+      {/* Active Task Management */}
       <Card className="bg-card border-border shadow-card">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
-            <Settings className="h-5 w-5 text-primary" />
-            <span>音视频设备控制</span>
+            <CheckSquare className="h-5 w-5 text-primary" />
+            <span>培训任务创建与分发</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {audioVideoSettings.map((device, index) => (
-              <div key={index} className="border border-border rounded-lg p-4 space-y-4">
+          <div className="space-y-4">
+            {activeTasks.map((task) => (
+              <div key={task.id} className="border border-border rounded-lg p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    {device.name.includes("摄像") ? 
-                      <Camera className="h-5 w-5 text-primary" /> : 
-                      <Mic className="h-5 w-5 text-primary" />
-                    }
-                    <div>
-                      <h4 className="font-medium">{device.name}</h4>
-                      <p className="text-sm text-muted-foreground">{device.quality}</p>
-                    </div>
+                    <h4 className="font-medium text-lg">{task.title}</h4>
+                    <Badge variant="secondary" className="text-xs">{task.type}</Badge>
+                    <Badge variant="secondary" className={getPriorityColor(task.priority)}>
+                      {task.priority}优先级
+                    </Badge>
+                    <Badge variant="secondary" className={getStatusColor(task.status)}>
+                      {task.status}
+                    </Badge>
                   </div>
-                  <Switch checked={device.status === "开启"} />
+                  <div className="flex items-center space-x-2">
+                    <Button size="sm" variant="outline">
+                      <Eye className="w-3 h-3 mr-1" />
+                      查看详情
+                    </Button>
+                    <Button size="sm" variant="outline">
+                      <Share2 className="w-3 h-3 mr-1" />
+                      协作
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                  <div>
+                    <span className="text-muted-foreground">负责人：</span>
+                    <p className="font-medium">{task.assignee}</p>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">协作人数：</span>
+                    <p className="font-medium">{task.collaborators}人</p>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">截止时间：</span>
+                    <p className="font-medium text-warning">{task.deadline}</p>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">创建时间：</span>
+                    <p className="font-medium text-data-medium">{task.createdTime}</p>
+                  </div>
                 </div>
                 
                 <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-sm text-muted-foreground">
-                      {device.name.includes("摄像") ? "亮度" : "音量"}
-                    </span>
-                    <span className="text-sm font-medium">{device.volume}%</span>
+                  <div className="flex justify-between mb-1 text-xs">
+                    <span>任务进度</span>
+                    <span>{task.progress}%</span>
                   </div>
-                  <Slider 
-                    value={[device.volume]} 
-                    max={100} 
-                    step={1}
-                    className="w-full"
-                    disabled={device.status === "关闭"}
-                  />
-                </div>
-                
-                <div className="flex space-x-2">
-                  <Button size="sm" variant="outline" className="flex-1">
-                    <Settings className="w-3 h-3 mr-1" />
-                    设置
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    测试
-                  </Button>
+                  <Progress value={task.progress} className="h-2" />
                 </div>
               </div>
             ))}
@@ -301,32 +268,217 @@ export const InvestigationHub = () => {
         </CardContent>
       </Card>
 
-      {/* System Statistics */}
+      {/* Workflow Templates and Collaboration Activities */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Workflow Templates */}
+        <Card className="bg-card border-border shadow-card">
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <Workflow className="h-5 w-5 text-primary" />
+              <span>流程引擎与模板管理</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {workflowTemplates.map((template) => (
+              <div key={template.id} className="border border-border rounded p-3 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-medium">{template.name}</span>
+                  <Badge variant="outline" className="bg-primary/20 text-primary">
+                    {template.steps}步骤
+                  </Badge>
+                </div>
+                
+                <div className="text-sm">
+                  <div className="grid grid-cols-2 gap-2">
+                    <span>使用次数: {template.usage}</span>
+                    <span>平均时长: {template.avgDuration}</span>
+                  </div>
+                  <p className="text-success mt-1">成功率: {template.successRate}%</p>
+                </div>
+                
+                <div>
+                  <div className="flex justify-between mb-1 text-xs">
+                    <span>成功率</span>
+                    <span>{template.successRate}%</span>
+                  </div>
+                  <Progress value={template.successRate} className="h-1" />
+                </div>
+                
+                <Button size="sm" variant="outline" className="w-full">
+                  <GitBranch className="w-3 h-3 mr-1" />
+                  使用模板
+                </Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        {/* Real-time Collaboration */}
+        <Card className="bg-card border-border shadow-card">
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <MessageSquare className="h-5 w-5 text-primary" />
+              <span>在线协作与批注讨论</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {collaborationActivities.map((activity) => (
+              <div key={activity.id} className="border border-border rounded p-3 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <User className="w-4 h-4 text-primary" />
+                    <span className="font-medium text-sm">{activity.user}</span>
+                  </div>
+                  <Badge variant="secondary" className={getActionTypeColor(activity.type)}>
+                    {activity.type}
+                  </Badge>
+                </div>
+                
+                <div className="text-sm">
+                  <p className="text-muted-foreground">{activity.action}</p>
+                  <p><strong>任务：</strong>{activity.task}</p>
+                  <div className="flex items-center mt-2">
+                    <Clock className="w-3 h-3 mr-1 text-muted-foreground" />
+                    <span className="text-xs text-muted-foreground">{activity.time}</span>
+                  </div>
+                </div>
+                
+                <Button size="sm" variant="outline" className="w-full">
+                  <Eye className="w-3 h-3 mr-1" />
+                  查看详情
+                </Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Knowledge Base and Task Statistics */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Knowledge Base */}
+        <Card className="bg-card border-border shadow-card">
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <FileText className="h-5 w-5 text-success" />
+              <span>成果归档与知识沉淀</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {knowledgeBase.map((doc) => (
+              <div key={doc.id} className="border border-border rounded p-3 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-medium text-sm">{doc.title}</span>
+                  <Badge variant="outline" className="bg-data-medium/20 text-data-medium">
+                    {doc.category}
+                  </Badge>
+                </div>
+                
+                <div className="text-sm">
+                  <div className="grid grid-cols-2 gap-2">
+                    <span>下载次数: {doc.downloads}</span>
+                    <span>文件大小: {doc.size}</span>
+                  </div>
+                  <p className="text-muted-foreground">更新时间: {doc.lastUpdate}</p>
+                </div>
+                
+                <div className="flex space-x-2">
+                  <Button size="sm" variant="outline" className="flex-1">
+                    <Download className="w-3 h-3 mr-1" />
+                    下载
+                  </Button>
+                  <Button size="sm" variant="outline">
+                    <Eye className="w-3 h-3" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        {/* Task Progress Tracking */}
+        <Card className="bg-card border-border shadow-card">
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <Activity className="h-5 w-5 text-warning" />
+              <span>任务进度跟踪与督办</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {taskStatistics.map((dept, index) => (
+              <div key={index} className="border border-border rounded p-3 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-medium">{dept.department}</span>
+                  <Badge variant="outline" className="bg-success/20 text-success">
+                    总计{dept.totalTasks}个
+                  </Badge>
+                </div>
+                
+                <div className="text-sm">
+                  <div className="grid grid-cols-3 gap-2">
+                    <span className="text-success">已完成: {dept.completedTasks}</span>
+                    <span className="text-warning">进行中: {dept.ongoingTasks}</span>
+                    <span className="text-alert-critical">逾期: {dept.overdueTasks}</span>
+                  </div>
+                </div>
+                
+                <div>
+                  <div className="flex justify-between mb-1 text-xs">
+                    <span>完成率</span>
+                    <span>{Math.round((dept.completedTasks / dept.totalTasks) * 100)}%</span>
+                  </div>
+                  <Progress value={(dept.completedTasks / dept.totalTasks) * 100} className="h-1" />
+                </div>
+                
+                <Button size="sm" variant="outline" className="w-full">
+                  <AlertTriangle className="w-3 h-3 mr-1" />
+                  督办提醒
+                </Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Meeting Schedule */}
       <Card className="bg-card border-border shadow-card">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
-            <Monitor className="h-5 w-5 text-primary" />
-            <span>系统使用统计</span>
+            <Calendar className="h-5 w-5 text-primary" />
+            <span>协作会议与研讨安排</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary">4</div>
-              <div className="text-sm text-muted-foreground">会议室总数</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-success">2</div>
-              <div className="text-sm text-muted-foreground">活跃会议</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-warning">13</div>
-              <div className="text-sm text-muted-foreground">参会总人数</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-data-high">3</div>
-              <div className="text-sm text-muted-foreground">预定会议</div>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {meetingSchedule.map((meeting) => (
+              <div key={meeting.id} className="border border-border rounded-lg p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-medium text-sm">{meeting.title}</h4>
+                  <Badge variant="secondary" className={getStatusColor(meeting.status)}>
+                    {meeting.status}
+                  </Badge>
+                </div>
+                
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">参与人数:</span>
+                    <span className="font-medium">{meeting.participants}人</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">开始时间:</span>
+                    <span className="font-medium">{meeting.startTime}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">预计时长:</span>
+                    <span className="font-medium text-primary">{meeting.duration}</span>
+                  </div>
+                </div>
+                
+                <Button size="sm" variant="outline" className="w-full">
+                  <Users className="w-3 h-3 mr-1" />
+                  {meeting.status === "进行中" ? "加入会议" : "安排会议"}
+                </Button>
+              </div>
+            ))}
           </div>
         </CardContent>
       </Card>
