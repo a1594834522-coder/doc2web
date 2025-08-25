@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional Law Enforcement Platform Design System
+All colors MUST be HSL. Command center theme with security blue palette.
+*/
+
+@layer base {
+  :root {
+    /* Professional Light Mode Base Colors */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Security Blue Primary */
+    --primary: 214 100% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 214 100% 50%;
+
+    /* Professional Secondary */
+    --secondary: 220 15% 96%;
+    --secondary-foreground: 220 15% 15%;
+
+    --muted: 220 15% 96%;
+    --muted-foreground: 220 8% 46%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Alert System */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    /* Interface Elements */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 214 100% 40%;
+
+    /* Command Center Specific */
+    --command-grid: 220 15% 98%;
+    --data-high: 214 100% 40%;
+    --data-medium: 45 100% 50%;
+    --data-low: 142 76% 36%;
+    --alert-critical: 0 85% 55%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(214 100% 40%), hsl(214 100% 50%));
+    --gradient-command: linear-gradient(180deg, hsl(220 15% 98%), hsl(0 0% 100%));
+    --gradient-data: linear-gradient(45deg, hsl(214 100% 40% / 0.05), hsl(214 100% 50% / 0.02));
+    
+    /* Shadows */
+    --shadow-command: 0 8px 32px hsl(214 100% 40% / 0.1);
+    --shadow-card: 0 4px 20px hsl(220 15% 0% / 0.1);
+    --shadow-glow: 0 0 20px hsl(214 100% 40% / 0.2);
+
+    --radius: 0.5rem;
+
+    /* Sidebar colors adjusted for light mode */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 15% 15%;
+    --sidebar-primary: 214 100% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 96%;
+    --sidebar-accent-foreground: 220 15% 15%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 214 100% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
